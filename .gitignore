@@ -1,0 +1,46 @@
+# ── Model weights (too large for GitHub) ──
+models/*.pt
+models/*.onnx
+models/*.engine
+
+# ── Dataset & test images ──
+dataset_combined/
+run_test/
+demo_images/
+
+# ── Training outputs ──
+runs/
+wandb/
+mlruns/
+
+# ── Exports ──
+exports/*.csv
+
+# ── Python ──
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+dist/
+build/
+*.eggs/
+
+# ── Environment ──
+.env
+*.env
+.venv/
+env/
+
+# ── IDE ──
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# ── OS ──
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# ── Ultralytics cache ──
+*.cache

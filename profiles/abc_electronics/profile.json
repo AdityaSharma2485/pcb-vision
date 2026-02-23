@@ -1,0 +1,15 @@
+{
+    "client_name": "ABC Electronics Pvt Ltd",
+    "pcb_types": ["4-layer LED driver", "2-layer power supply"],
+    "class_names": ["Short_circuit", "damged", "lack_of_part", "miss_welding", "cold_solder"],
+    "class_thresholds": {
+        "Short_circuit": 0.45,
+        "damged": 0.45,
+        "lack_of_part": 0.45,
+        "miss_welding": 0.45,
+        "cold_solder": 0.50
+    },
+    "default_conf": 0.50,
+    "line_stop_window": 10,
+    "line_stop_threshold": 3
+}
