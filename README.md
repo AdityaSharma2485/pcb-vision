@@ -1,6 +1,8 @@
 # PCB Vision v1.0 🏭
 
 AI-powered PCB defect detection system for industrial quality inspection using YOLOv11.
+<img width="1918" height="1078" alt="image" src="https://github.com/user-attachments/assets/d28b5f32-8805-4fb2-963a-779af53c89f7" />
+
 
 ## Features
 
