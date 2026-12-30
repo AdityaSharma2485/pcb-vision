@@ -10,7 +10,7 @@ import numpy as np
 from PyQt5.QtCore import QThread, pyqtSignal, QMutex
 from ultralytics import YOLO
 
-from app.config import MODEL_PATH, CLASS_COLORS_BGR, CLASS_DISPLAY, INFERENCE_SIZE
+from app.config import MODEL_PATH, CLASS_COLORS_BGR, CLASS_DISPLAY, INFERENCE_SIZE, DEFAULT_CONF
 from app.inspection_logic import Detection
 
 
@@ -26,7 +26,7 @@ class CameraThread(QThread):
         self._running = False
         self._source = None
         self._model = None
-        self._conf = 0.50
+        self._conf = DEFAULT_CONF
         self._folder_files = []
         self._folder_idx = 0
         self._paused = False

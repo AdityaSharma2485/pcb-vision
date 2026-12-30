@@ -15,16 +15,20 @@ AI-powered PCB defect detection system for industrial quality inspection using Y
 
 ## Defect Classes
 
-| Class | mAP@0.5 |
-|---|---|
-| Short Circuit | 0.992 |
-| Damaged | 0.995 |
-| Lack of Part | 0.995 |
-| Miss Welding | 0.993 |
-| Redundant | 0.441 |
-| Slug | 0.687 |
-| Spillover | 0.160 |
-| **Overall** | **0.895** |
+Metrics below are from the final test-split precision-recall curve ([`training_results/BoxPR_curve.png`](training_results/BoxPR_curve.png)) and confusion matrix ([`training_results/confusion_matrix.png`](training_results/confusion_matrix.png)):
+
+| Class | Train Instances | Test Instances | Test mAP@0.5 |
+|---|---|---|---|
+| Short Circuit (`Short_circuit`) | 15,151 | 1,874 | 0.992 |
+| Damaged (`damged`) | 12,906 | 1,623 | 0.995 |
+| Lack of Part (`lack_of_part`) | 22,482 | 2,811 | 0.995 |
+| Miss Welding (`miss_welding`) | 5,764 | 680 | 0.993 |
+| Redundant (`redundant`) | 111 | 13 | 0.671 |
+| Slug (`slug`) | 421 | 58 | 0.793 |
+| Spillover (`spillover`) | 1,563 | 209 | 0.829 |
+| **Overall** | **58,398** | **7,268** | **0.895** |
+
+> **Dataset & evaluation note:** Post-hoc auditing showed the two merged Roboflow exports share the same 1,375 unique source PCB images (with 4,560 exact overlapping augmented files). Because splitting ran at the file level after merging, ~99% of val/test base images also appear in train (`882/890` val, `857/864` test). Treat the `0.895` mAP@0.5 as optimistic for truly unseen boards — see [`training_results/TRAINING_REPORT.md`](training_results/TRAINING_REPORT.md) for the full breakdown and planned group-split fix.
 
 ## Project Structure
 
@@ -110,21 +114,25 @@ python merge_datasets.py
 python train.py
 ```
 
-Training configuration is defined in `train.py`. Default setup:
+Training configuration for the reported run is recorded in [`training_results/args.yaml`](training_results/args.yaml):
 - Model: YOLOv11s (small, fast)
 - Image size: 640×640
-- Epochs: 100
-- Augmentation: Mosaic, MixUp, HSV shifts
+- Epochs: 100 (`close_mosaic=10`, `patience=20`)
+- Batch size: 24
+- Optimizer: AdamW (`lr0=0.001`, cosine decay to `1e-5`, 5 warmup epochs)
+- Augmentation: Mosaic, MixUp (`0.15`), Copy-Paste (`0.1`), HSV shifts, flip/rotate/scale/translate, erasing
 
 ## Model Performance
 
-| Metric | Value |
-|---|---|
-| mAP@0.5 | 0.895 |
-| mAP@0.5:0.95 | 0.684 |
-| Precision | 0.844 |
-| Recall | 0.848 |
-| Inference FPS | 25-40 (RTX GPU) |
+| Metric | Value | Source |
+|---|---|---|
+| Test mAP@0.5 | 0.895 | `BoxPR_curve.png` |
+| Peak Test F1 | 0.85 @ conf 0.382 | `BoxF1_curve.png` |
+| Best Val mAP@0.5:0.95 (training) | 0.691 (epoch 90) | `results.csv` |
+| Peak Val mAP@0.5 (training) | 0.895 (epoch 36) | `results.csv` |
+| Inference FPS | 25–40 (RTX GPU) | Live PyQt5 app |
+
+See [`training_results/TRAINING_REPORT.md`](training_results/TRAINING_REPORT.md) for full training curves, confusion matrices, and key learnings.
 
 ## Tech Stack
 

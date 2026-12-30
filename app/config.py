@@ -38,12 +38,14 @@ CLASS_HEX = {
     "redundant": "#0000FF", "slug": "#00B400", "spillover": "#C800C8",
 }
 
+# Derived from training_results/BoxF1_curve.png (overall F1 peaks at 0.85 @ 0.382;
+# redundant recall drops to 0 above ~0.55).
 CLASS_THRESHOLDS = {
     "Short_circuit": 0.45, "damged": 0.45, "lack_of_part": 0.45,
-    "miss_welding": 0.45, "slug": 0.55, "spillover": 0.55, "redundant": 0.65,
+    "miss_welding": 0.45, "slug": 0.55, "spillover": 0.40, "redundant": 0.38,
 }
 
-DEFAULT_CONF         = 0.50
+DEFAULT_CONF         = 0.38
 LINE_STOP_WINDOW     = 10
 LINE_STOP_THRESHOLD  = 3
 DEFAULT_IP_URL       = "http://192.168.1.5:8080/video"
