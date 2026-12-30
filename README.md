@@ -6,12 +6,12 @@ AI-powered PCB defect detection system for industrial quality inspection using Y
 
 ## Features
 
-- 🔍 **Real-time detection** of 7 PCB defect types
-- 📱 **Phone camera support** — use your phone as a wireless inspection camera
-- 🖥️ **Industry-grade PyQt5 UI** — live stats, defect log, and CSV export
-- 🚨 **LINE STOP alerts** — automatic production halt when defect rate spikes
-- 📂 **Multiple sources** — Webcam, IP Camera, Image Folder, Video File
-- 📊 **CSV reports** — export inspection data for quality audits
+- **Real-time detection** of 7 PCB defect types
+- **Phone camera support** — use your phone as a wireless inspection camera
+- **Industry-grade PyQt5 UI** — live stats, defect log, and CSV export
+- **LINE STOP alerts** — automatic production halt when defect rate spikes
+- **Multiple sources** — Webcam, IP Camera, Image Folder, Video File
+- **CSV reports** — export inspection data for quality audits
 
 ## Defect Classes
 
